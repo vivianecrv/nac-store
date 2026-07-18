@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" width="1000" height="1200">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FBEFE7"/>
+      <stop offset="55%" stop-color="#F3E4D6"/>
+      <stop offset="100%" stop-color="#E7E9DE"/>
+    </radialGradient>
+    <radialGradient id="amberGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#E3A23B" stop-opacity=".45"/>
+      <stop offset="100%" stop-color="#E3A23B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="jarBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EFE7DA"/>
+      <stop offset="18%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#F7F1E7"/>
+      <stop offset="80%" stop-color="#E6DCCB"/>
+      <stop offset="100%" stop-color="#D8CBB4"/>
+    </linearGradient>
+    <linearGradient id="jarTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#EDE3D2"/>
+    </linearGradient>
+    <linearGradient id="capBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F2B45C"/>
+      <stop offset="45%" stop-color="#E3A23B"/>
+      <stop offset="100%" stop-color="#B87A1D"/>
+    </linearGradient>
+    <linearGradient id="capTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6C67A"/>
+      <stop offset="100%" stop-color="#D6922F"/>
+    </linearGradient>
+    <linearGradient id="labelBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2C4A37"/>
+      <stop offset="100%" stop-color="#1F3327"/>
+    </linearGradient>
+    <linearGradient id="pillBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F6C67A"/>
+      <stop offset="100%" stop-color="#3F6B4E"/>
+    </linearGradient>
+    <filter id="softBlur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="shadowBlur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <!-- fundo -->
+  <rect width="1000" height="1200" fill="url(#bgGlow)"/>
+  <circle cx="500" cy="470" r="420" fill="url(#amberGlow)"/>
+
+  <!-- folhas decorativas -->
+  <path d="M120 780 Q40 660 140 540 Q230 660 120 780Z" fill="#3F6B4E" opacity=".28"/>
+  <path d="M880 330 Q960 250 900 160 Q800 230 880 330Z" fill="#E3A23B" opacity=".30"/>
+  <path d="M150 250 Q90 190 140 120 Q210 175 150 250Z" fill="#3F6B4E" opacity=".18"/>
+
+  <!-- sombra no chao -->
+  <ellipse cx="500" cy="1040" rx="230" ry="42" fill="#1F3327" opacity=".22" filter="url(#shadowBlur)"/>
+
+  <!-- capsulas soltas -->
+  <g transform="translate(240,940) rotate(-18)">
+    <rect x="0" y="0" width="70" height="26" rx="13" fill="url(#pillBody)"/>
+  </g>
+  <g transform="translate(700,955) rotate(24)">
+    <rect x="0" y="0" width="60" height="22" rx="11" fill="url(#pillBody)"/>
+  </g>
+  <g transform="translate(300,1000) rotate(8)">
+    <rect x="0" y="0" width="50" height="19" rx="9.5" fill="url(#pillBody)" opacity=".85"/>
+  </g>
+
+  <!-- pote / frasco -->
+  <g>
+    <!-- corpo -->
+    <rect x="330" y="430" width="340" height="560" rx="52" fill="url(#jarBody)" stroke="#D8CBB4" stroke-width="2"/>
+    <!-- brilho lateral -->
+    <rect x="368" y="460" width="34" height="500" rx="17" fill="#FFFFFF" opacity=".55"/>
+    <!-- rotulo -->
+    <rect x="358" y="560" width="284" height="300" rx="26" fill="url(#labelBg)"/>
+    <rect x="358" y="560" width="284" height="300" rx="26" fill="none" stroke="#E3A23B" stroke-width="1.5" opacity=".5"/>
+    <text x="500" y="655" text-anchor="middle" font-family="DejaVu Serif" font-style="italic" font-size="64" fill="#FBEFE7">NAC</text>
+    <text x="500" y="705" text-anchor="middle" font-family="DejaVu Serif" font-style="italic" font-size="40" fill="#E3A23B">Renove</text>
+    <line x1="420" y1="740" x2="580" y2="740" stroke="#E3A23B" stroke-width="1.5" opacity=".6"/>
+    <text x="500" y="775" text-anchor="middle" font-family="DejaVu Sans" font-size="19" letter-spacing="3" fill="#CFE0D2">600 MG · 60 CÁPSULAS</text>
+    <text x="500" y="825" text-anchor="middle" font-family="DejaVu Sans" font-size="15" letter-spacing="2" fill="#8FAF98">SUPLEMENTO ALIMENTAR</text>
+
+    <!-- gargalo -->
+    <rect x="390" y="370" width="220" height="80" rx="18" fill="url(#jarTop)" stroke="#D8CBB4" stroke-width="2"/>
+
+    <!-- tampa -->
+    <rect x="368" y="300" width="264" height="100" rx="24" fill="url(#capBody)" stroke="#B87A1D" stroke-width="2"/>
+    <rect x="368" y="300" width="264" height="26" rx="13" fill="url(#capTop)"/>
+    <!-- textura da tampa -->
+    <line x1="368" y1="332" x2="632" y2="332" stroke="#B87A1D" stroke-width="1.5" opacity=".4"/>
+    <line x1="368" y1="354" x2="632" y2="354" stroke="#B87A1D" stroke-width="1.5" opacity=".4"/>
+    <line x1="368" y1="376" x2="632" y2="376" stroke="#B87A1D" stroke-width="1.5" opacity=".4"/>
+  </g>
+
+  <!-- selo pequeno -->
+  <g transform="translate(660,880)">
+    <circle cx="0" cy="0" r="48" fill="#FFFDF9" stroke="#3F6B4E" stroke-width="2"/>
+    <text x="0" y="-6" text-anchor="middle" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#1F3327">100%</text>
+    <text x="0" y="12" text-anchor="middle" font-family="DejaVu Sans" font-size="12" font-weight="bold" fill="#1F3327">VEGANO</text>
+  </g>
+</svg>

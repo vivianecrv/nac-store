@@ -1,0 +1,83 @@
+// api/create-preference.js
+// Função serverless (Vercel) que cria uma preferência de pagamento no Mercado Pago
+// (Checkout Pro). O preço é definido AQUI no servidor — nunca confie no preço
+// vindo do navegador, senão qualquer pessoa poderia alterá-lo pelo console.
+
+// ⚠️ Ajuste os dados do produto abaixo conforme o seu catálogo real.
+const PRODUCT = {
+  id: "nac-renove-600-60caps",
+  title: "NAC Renove 600mg — 60 cápsulas",
+  unit_price: 89.9, // preço em reais (fonte da verdade)
+};
+
+module.exports = async (req, res) => {
+  if (req.method !== "POST") {
+    res.status(405).json({ error: "Método não permitido" });
+    return;
+  }
+
+  const accessToken = process.env.MP_ACCESS_TOKEN;
+  if (!accessToken) {
+    res.status(500).json({ error: "MP_ACCESS_TOKEN não configurado no servidor" });
+    return;
+  }
+
+  // Base URL do próprio site, usada para montar as URLs de retorno e o webhook.
+  const proto = req.headers["x-forwarded-proto"] || "https";
+  const host = req.headers["x-forwarded-host"] || req.headers.host;
+  const baseUrl = `${proto}://${host}`;
+
+  let quantity = 1;
+  try {
+    const body = req.body && Object.keys(req.body).length ? req.body : JSON.parse(req.body || "{}");
+    if (Number.isInteger(body.quantity) && body.quantity > 0 && body.quantity <= 10) {
+      quantity = body.quantity;
+    }
+  } catch (_) {
+    // mantém quantity = 1 se o corpo vier vazio/mal formatado
+  }
+
+  const preference = {
+    items: [
+      {
+        id: PRODUCT.id,
+        title: PRODUCT.title,
+        quantity,
+        unit_price: PRODUCT.unit_price,
+        currency_id: "BRL",
+      },
+    ],
+    back_urls: {
+      success: `${baseUrl}/?status=success`,
+      pending: `${baseUrl}/?status=pending`,
+      failure: `${baseUrl}/?status=failure`,
+    },
+    auto_return: "approved",
+    notification_url: `${baseUrl}/api/webhook`,
+    statement_descriptor: "NACRENOVE",
+  };
+
+  try {
+    const mpRes = await fetch("https://api.mercadopago.com/checkout/preferences", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify(preference),
+    });
+
+    const data = await mpRes.json();
+
+    if (!mpRes.ok) {
+      console.error("Erro Mercado Pago:", data);
+      res.status(mpRes.status).json({ error: "Erro ao criar preferência", details: data });
+      return;
+    }
+
+    res.status(200).json({ init_point: data.init_point, preference_id: data.id });
+  } catch (err) {
+    console.error("Erro inesperado:", err);
+    res.status(500).json({ error: "Erro interno ao criar preferência" });
+  }
+};
